@@ -336,7 +336,14 @@ body:has(#entry:not([hidden])) > .top .brand, .cover-active > .top .brand { disp
     linear-gradient(#bfc7cb55, #bfc7cb55),
     #253956 url("entry-puzzle-stars.jpg") center / cover no-repeat;
 }
-.entry-board { mask: url(#entry-piece-holes); }
+.entry-board-holes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #000;
+  pointer-events: none;
+}
 .entry-board::after {
   content: "";
   position: absolute;
@@ -390,8 +397,10 @@ body:has(#entry:not([hidden])) > .top .brand, .cover-active > .top .brand { disp
   --piece-angle: 107deg;
 }
 @media (max-width: 740px) {
-  .entry-loose-left { --piece-left: -9%; }
-  .entry-loose-bottom { --piece-top: calc(97% + 36px); }
+  .entry-link { width: min(78%, 460px, 78svh); }
+  .entry-loose-top { --piece-left: 39%; }
+  .entry-loose-left { --piece-left: 2%; }
+  .entry-loose-bottom { --piece-left: 115%; --piece-top: calc(97% + 36px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .entry-loose-piece { animation: entry-piece-fly 750ms cubic-bezier(.2, .7, .3, 1) both; }
