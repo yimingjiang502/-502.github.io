@@ -104,7 +104,22 @@ async function createArImage() {
   if (!camera.hidden && camera.readyState >= 2) {
     drawArCover(context, camera, 0, 0, stageBox.width, stageBox.height);
   } else {
-    const source = companion.background === 'photo' ? companion.photo : arImageBackgrounds[companion.background];
+    let source = companion.photo;
+    if (companion.background !== 'photo') {
+      source = 'backgrounds/' + companion.background + '.jpg';
+      if (location.protocol === 'file:') {
+        if (typeof arImageBackgrounds === 'undefined') {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'ar-image-backgrounds.js';
+            script.onload = resolve;
+            script.onerror = () => { script.remove(); reject(new Error('Backgrounds unavailable')); };
+            document.head.append(script);
+          });
+        }
+        source = arImageBackgrounds[companion.background];
+      }
+    }
     if (source) drawArCover(context, await decodeArImage(source), 0, 0, stageBox.width, stageBox.height, 0.55);
   }
 
@@ -205,3 +220,4 @@ get('save-ar-image').addEventListener('click', async (event) => {
     button.disabled = false;
   }
 });
+
