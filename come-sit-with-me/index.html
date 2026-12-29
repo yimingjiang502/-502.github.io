@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f8f1">
+<title>过来坐会 · 深圳青年数字陪伴</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script src="ar-image-backgrounds.js" defer></script>
+<script src="ar-image.js" defer></script>
+<script src="squeeze.js" defer></script>
+</head>
+<body>
+<svg class="expression-library" aria-hidden="true" width="0" height="0">
+  <symbol id="face-none" viewBox="0 0 78 61"></symbol>
+  <symbol id="face-silly" viewBox="0 0 78 61"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26C7 19 24 7 33 11 43 17 27 29 16 30 11 31 8 29 8 26ZM45 13C48 10 61 14 65 22 68 30 59 35 52 31 45 28 42 20 45 13ZM30 40Q38 40 49 35Q47 48 43 51Q36 48 30 40L30 55"/><ellipse fill="currentColor" cx="15" cy="23" rx="2" ry="3"/><circle fill="currentColor" cx="54" cy="17" r="3"/></g></symbol>
+  <symbol id="face-pleading" viewBox="0 0 78 61"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M8 29C7 19 18 5 29 9 36 12 35 32 22 39 13 44 8 38 8 29ZM11 24Q18 24 19 19Q19 16 16 15ZM25 14Q21 18 30 21L31 15ZM14 34A2.5 2.5 0 1 0 19 34A2.5 2.5 0 1 0 14 34ZM43 28C39 16 46 7 49 9 47 18 56 18 56 12 65 13 70 26 67 34 63 46 47 43 43 28ZM45 23Q45 32 49 33Q53 28 45 23ZM57 30Q62 31 62 25Q59 23 57 30Z"/><path d="M31 52Q34 43 42 48Q49 51 46 54Q43 55 39 54Q35 54 32 58Q29 59 31 52Z"/></g></symbol>
+  <symbol id="face-smirk" viewBox="0 0 78 61"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20Q13 24 30 24Q33 38 22 39Q10 41 8 26M41 20Q54 21 65 12Q70 24 61 30Q51 37 47 21M14 49Q25 58 45 51Q63 45 69 32"/><ellipse cx="24" cy="30" rx="4" ry="5"/><ellipse cx="57" cy="23" rx="5" ry="6"/></g></symbol>
+  <symbol id="face-worried" viewBox="0 0 78 61"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32C13 18 30 9 34 12Q39 16 28 24Q20 29 13 38Q9 41 7 37M44 12Q49 8 54 11Q65 10 71 24Q75 32 71 39Q64 28 54 24Q40 19 44 12M34 44Q42 36 48 41Q53 47 47 45Q42 44 39 48M33 46Q32 49 36 49L34 58"/><circle fill="currentColor" cx="13" cy="31" r="2.4"/><circle fill="currentColor" cx="66" cy="30" r="2.8"/></g></symbol>
+  <symbol id="face-angry" viewBox="0 0 78 61"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15Q17 31 34 32Q43 30 30 24M46 32Q51 33 71 12M37 55Q43 34 54 52"/><path d="M33 34C20 34 16 51 27 50 39 50 43 35 33 34ZM62 29C49 29 47 47 58 45 69 46 73 29 62 29Z"/><ellipse cx="32" cy="41" rx="3.8" ry="5.2"/><ellipse cx="62" cy="36" rx="3.8" ry="5.2"/></g></symbol>
+  <symbol id="face-wide-eyed" viewBox="0 0 78 61"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 5C16 3 7 12 8 27 9 42 23 48 33 39 43 28 40 8 28 5ZM54 6C42 9 43 31 49 39 58 51 71 39 71 24 72 11 64 4 57 5ZM37 44L41 44"/><ellipse cx="25" cy="25" rx="7.2" ry="11.5" stroke-width="4"/><ellipse cx="58" cy="24" rx="6.8" ry="11.5" stroke-width="4"/></g></symbol>
+  <symbol id="face-playful" viewBox="0 0 78 61"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 43Q23 48 34 45Q45 41 55 36Q60 37 59 47Q58 53 52 53Q46 52 41 44M48 40L53 43"/><ellipse cx="15" cy="20" rx="2" ry="1.3" fill="currentColor"/><ellipse cx="64" cy="19" rx="1.6" ry="1.1" fill="currentColor"/></g></symbol>
+</svg>
+<header class="top wrap">
+<a class="brand" href="#home"><span class="brand-name">过来坐会</span></a>
+<details class="site-menu" id="site-menu">
+<summary aria-label="Menu，主导航"><span class="menu-buddy" aria-hidden="true"><span class="menu-buddy-head"></span><span class="menu-buddy-body"><span lang="en">Menu</span></span></span></summary>
+<nav aria-label="主导航">
+<a href="#home">首页</a><a href="#ar">AR 现实交互</a><a href="#character">角色</a><a href="#customize">定制拼图</a><a href="#squeeze">脆皮捏捏人</a><a href="#house">小人房屋</a><a href="#help">帮助</a>
+</nav>
+<span class="menu-buddy-greeting" aria-hidden="true">Hi～</span>
+</details>
+</header>
+<main class="wrap">
+<section id="house" class="page" aria-label="小人房屋" hidden>
+  <h1 class="house-title" aria-label="My Room，我的房间"><span class="house-title-en" lang="en" aria-hidden="true"><i>M</i><i>y</i> <i>R</i><i>o</i><i>o</i><i>m</i></span><span aria-hidden="true">我的房间</span></h1>
+  <div class="house-layout">
+    <img class="house-room" src="house-warm-room.png" alt="暖米白墙面、浅暖棕墙裙和拼接地砖的小屋" draggable="false">
+    <button type="button" class="house-furniture house-rug" aria-label="移动地毯" hidden></button>
+    <button type="button" class="house-furniture house-bed" aria-label="移动床" hidden></button>
+    <button type="button" class="house-furniture house-window" aria-label="移动窗户" hidden></button>
+  </div>
+  <div class="house-furniture-picker" role="group" aria-label="选择家具">
+    <button type="button" class="secondary" data-house-category="bed">床品</button>
+    <button type="button" class="secondary" data-house-category="window">窗户</button>
+    <button type="button" class="secondary" data-house-category="rug">地毯</button>
+    <button type="button" class="secondary" data-house-category="sofa">沙发</button>
+    <button type="button" class="secondary" data-house-category="decor">装饰</button>
+    <button type="button" class="secondary" id="house-companion-toggle" aria-expanded="false" aria-controls="house-companion-options">小人</button>
+  </div>
+  <div id="house-furniture-catalog" class="house-furniture-picker house-catalog-options" aria-label="家具选项" hidden></div>
+  <div class="companion-archive" id="house-companion-options" hidden>
+    <label>伙伴存档 <select id="house-companion-save"></select></label>
+    <button type="button" class="secondary" data-delete-companion>删除存档</button>
+  </div>
+  <div class="house-furniture-picker" id="house-furniture-actions" role="group" aria-label="摆放家具" hidden>
+    <button type="button" class="secondary" id="house-furniture-keep" aria-label="确认摆放">✓</button>
+    <button type="button" class="secondary" id="house-furniture-remove" aria-label="收回家具">×</button>
+  </div>
+</section>
+<section id="squeeze" class="page squeeze-page" aria-labelledby="squeeze-title" hidden>
+  <h1 id="squeeze-title" aria-label="Squishy Buddy，脆皮捏捏人">
+    <span class="squeeze-title-en" lang="en" aria-hidden="true"><span><i>S</i><i>q</i><i>u</i><i>i</i><i>s</i><i>h</i><i>y</i></span> <span><i>B</i><i>u</i><i>d</i><i>d</i><i>y</i></span></span>
+    <span class="squeeze-title-zh" aria-hidden="true">脆皮捏捏人</span>
+  </h1>
+  <div class="squeeze-collage">
+    <div class="squeeze-stamps" aria-hidden="true">
+      <span class="squeeze-stamp"></span><span class="squeeze-stamp"></span><span class="squeeze-stamp"></span>
+      <span class="squeeze-stamp"></span><span class="squeeze-stamp"></span><span class="squeeze-stamp"></span>
+    </div>
+  <div class="squeeze-play">
+    <button type="button" class="squeeze-grab" aria-label="捏一下小人" aria-describedby="squeeze-hint">
+      <span class="avatar squeeze-avatar" data-paper-color="cover" aria-hidden="true">
+        <svg class="paper-face"><use href="#face-playful"></use></svg>
+      </span>
+    </button>
+    <button type="button" id="squeeze-next-outfit" class="secondary squeeze-next-outfit" aria-label="切换下一套装扮">›</button>
+  </div>
+  </div>
+  <p id="squeeze-hint">按住拖动，或用两指捏一捏，松手就会回弹。</p>
+</section>
+<section id="customize" class="page" aria-labelledby="customize-title" hidden>
+  <form id="entry-custom-form">
+    <h1 id="customize-title"><span>定</span><span>制</span><span>拼</span><span>图</span></h1>
+    <label>第一句 <input name="first" maxlength="28" required></label>
+    <label>第二句 <input name="second" maxlength="28" required></label>
+    <label>第三句 <input name="third" maxlength="28" required></label>
+    <label>拼完后显示的照片 <input id="entry-custom-photo" type="file" accept="image/*"></label>
+    <img id="entry-custom-thumbnail" alt="拼完后显示的照片预览" hidden>
+    <p id="entry-custom-status" role="status"></p>
+    <div class="actions">
+      <button type="submit" class="primary">预览拼图</button>
+      <button type="button" class="primary" id="entry-share-button">生成专属链接</button>
+      <a href="#home">返回首页</a>
+    </div>
+    <label id="entry-share-result" hidden>专属链接
+      <input id="entry-share-url" type="text" readonly>
+    </label>
+  </form>
+</section>
+<section id="entry" class="page" aria-label="入场页" hidden>
+  <a class="entry-custom-link" href="#customize">定制拼图</a>
+  <a class="entry-skip" href="#home" aria-label="跳过拼图，进入首页">Skip</a>
+  <p class="entry-caption" id="entry-caption" hidden>我们多久没有说过话啦？</p>
+  <p class="entry-caption entry-caption-reply" id="entry-caption-reply" hidden>让我陪陪你好吗？</p>
+  <div class="entry-link">
+    <p class="entry-caption entry-finale" id="entry-finale" hidden>我想你啦，过来坐会吧！</p>
+    <span class="entry-art">
+      <svg width="0" height="0" class="entry-piece-defs"><defs><path id="entry-piece-top" d="M .25 0 H .5 Q .485 .035 .5 .066 C .54 .048 .55 .10 .5 .10 Q .48 .13 .5 .167 Q .46 .16 .41 .167 C .38 .17 .45 .197 .39 .207 C .33 .212 .345 .179 .35 .167 Q .30 .155 .25 .167 Q .235 .13 .25 .10 C .32 .12 .33 .03 .27 .06 Q .24 .08 .25 0 Z"/><path id="entry-piece-left" d="M .0 .333 Q .05 .349 .11 .338 C .12 .336 .075 .294 .125 .292 C .17 .292 .13 .337 .15 .338 Q .20 .345 .25 .333 Q .235 .373 .25 .397 C .30 .376 .33 .401 .307 .437 Q .29 .451 .25 .438 Q .235 .467 .25 .50 Q .20 .486 .15 .50 C .17 .541 .115 .56 .085 .533 Q .077 .52 .094 .50 Q .045 .489 0 .50 Z"/><path id="entry-piece-bottom" d="M .75 .833 Q .80 .825 .86 .833 C .89 .831 .88 .865 .862 .87 C .90 .884 .92 .851 .90 .833 Q .95 .82 1 .833 V 1 H .75 Q .765 .963 .75 .925 C .69 .954 .67 .88 .72 .892 Q .75 .902 .75 .88 Z"/><mask id="entry-piece-holes" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1"><rect width="1" height="1" fill="white"/><use href="#entry-piece-top" data-hole="top" fill="black"/><use href="#entry-piece-left" data-hole="left" fill="black"/><use href="#entry-piece-bottom" data-hole="bottom" fill="black"/></mask><clipPath id="entry-clip-top" clipPathUnits="objectBoundingBox"><use href="#entry-piece-top"/></clipPath><clipPath id="entry-clip-left" clipPathUnits="objectBoundingBox"><use href="#entry-piece-left"/></clipPath><clipPath id="entry-clip-bottom" clipPathUnits="objectBoundingBox"><use href="#entry-piece-bottom"/></clipPath></defs></svg>
+      <span class="entry-board"><span class="entry-puzzle-lines"></span></span>
+      <button type="button" class="entry-loose-piece entry-loose-top" data-piece="top" aria-label="上方拼图，点击归位"></button><button type="button" class="entry-loose-piece entry-loose-left" data-piece="left" aria-label="左侧拼图，点击归位"></button><button type="button" class="entry-loose-piece entry-loose-bottom" data-piece="bottom" aria-label="下方拼图，点击归位"></button>
+    </span>
+    <a href="#home">进入首页</a>
+  </div>
+</section>
+<section id="home" class="page cover" aria-labelledby="cover-title" hidden>
+  <div class="cover-nav">
+    <a class="cover-about" href="#help">☆ 关于我们</a>
+  </div>
+  <div class="cover-content">
+    <h1 id="cover-title" lang="en" aria-label="Come Sit With Me"><span aria-hidden="true"><i>C</i><i><svg class="cover-title-face" viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="34" fill="none" stroke="currentColor" stroke-width="7.5"/><use href="#face-playful" x="5" y="11" width="68" height="54"></use></svg></i><i>m</i><i>e</i></span> <span class="cover-title-sit" aria-hidden="true"><i>S</i><i>i</i><i>t</i></span> <span aria-hidden="true"><i>W</i><i>i</i><i>t</i><i>h</i></span> <span aria-hidden="true"><i>M</i><i>e</i></span></h1>
+    <p class="cover-chinese" id="cover-subtitle">过来坐会</p>
+    <div id="gallery" class="cover-cards" aria-label="人偶馆" tabindex="-1">
+      <a class="doll-card" href="#character" aria-label="人偶1"><span class="cover-card-stars" aria-hidden="true"><span style="--x:14%;--y:15%;--s:4">☆</span><span style="--x:32%;--y:9%;--s:5">★</span><span style="--x:58%;--y:11%;--s:4">☆</span><span style="--x:78%;--y:16%;--s:6">☆</span><span style="--x:8%;--y:29%;--s:6">★</span><span style="--x:22%;--y:26%;--s:4">☆</span><span style="--x:80%;--y:31%;--s:4">☆</span><span style="--x:91%;--y:25%;--s:5">★</span><span style="--x:11%;--y:45%;--s:4">☆</span><span style="--x:21%;--y:60%;--s:5">☆</span><span style="--x:9%;--y:66%;--s:4">★</span><span style="--x:87%;--y:47%;--s:5">☆</span><span style="--x:91%;--y:65%;--s:4">☆</span><span style="--x:72%;--y:78%;--s:5">★</span><span style="--x:46%;--y:83%;--s:4">☆</span><span style="--x:17%;--y:81%;--s:6">★</span></span><span class="avatar cover-doll" data-paper-color="cover" data-outfit="santa"  aria-hidden="true"><span class="santa-outfit" aria-hidden="true"><span class="santa-hat"></span><span class="santa-coat"></span></span><span class="santa-outfit fortune-outfit" aria-hidden="true"><span class="fortune-coins"></span><span class="santa-hat"></span><span class="santa-coat"></span><span class="fortune-ingot"></span></span><span class="tree-outfit" aria-hidden="true"><span class="tree-bow"></span></span><svg class="paper-face" aria-hidden="true"><use href="#face-playful"></use></svg></span><span class="cover-photo-caption" lang="en">Warm wishes</span></a>
+      <a class="doll-card" href="#character" aria-label="人偶2"><span class="cover-photo-frame" aria-hidden="true"></span><span class="avatar cover-doll" data-paper-color="cover" data-outfit="tree"  aria-hidden="true"><span class="tree-outfit" aria-hidden="true"><span class="tree-bow"></span></span><svg class="paper-face" aria-hidden="true"><use href="#face-smirk"></use></svg></span><span class="cover-photo-caption" lang="en">Little joys</span></a>
+      <a class="doll-card doll-card-main" href="#ar" aria-label="拍照生成"><span class="cover-photo-frame" aria-hidden="true"></span><span class="cover-card-stars" aria-hidden="true"><span style="--x:86%;--y:15%;--s:4">☆</span><span style="--x:68%;--y:9%;--s:5">★</span><span style="--x:42%;--y:11%;--s:4">☆</span><span style="--x:22%;--y:16%;--s:6">☆</span><span style="--x:92%;--y:29%;--s:6">★</span><span style="--x:78%;--y:26%;--s:4">☆</span><span style="--x:20%;--y:31%;--s:4">☆</span><span style="--x:9%;--y:25%;--s:5">★</span><span style="--x:89%;--y:45%;--s:4">☆</span><span style="--x:79%;--y:60%;--s:5">☆</span><span style="--x:91%;--y:66%;--s:4">★</span><span style="--x:13%;--y:47%;--s:5">☆</span><span style="--x:9%;--y:65%;--s:4">☆</span><span style="--x:28%;--y:78%;--s:5">★</span><span style="--x:54%;--y:83%;--s:4">☆</span><span style="--x:83%;--y:81%;--s:6">★</span></span><span class="avatar cover-doll" data-paper-color="cover" data-outfit="none"  aria-hidden="true"><svg class="paper-face" aria-hidden="true"><use href="#face-wide-eyed"></use></svg></span><span class="cover-photo-caption" lang="en">Here with you</span></a>
+      <a class="doll-card" href="#character" aria-label="人偶3"><span class="avatar cover-doll" data-paper-color="cover" data-outfit="fortune"  aria-hidden="true"><span class="santa-outfit" aria-hidden="true"><span class="santa-hat"></span><span class="santa-coat"></span></span><span class="santa-outfit fortune-outfit" aria-hidden="true"><span class="fortune-coins"></span><span class="santa-hat"></span><span class="santa-coat"></span><span class="fortune-ingot"></span></span><span class="tree-outfit" aria-hidden="true"><span class="tree-bow"></span></span><svg class="paper-face" aria-hidden="true"><use href="#face-silly"></use></svg></span><span class="cover-photo-caption" lang="en">Good fortune</span></a>
+      <a class="doll-card" href="#character" aria-label="小睡一会"><span class="cover-photo-frame" aria-hidden="true"></span><span class="avatar cover-doll cover-doll-sleeping" data-paper-color="cover" data-outfit="none"  aria-hidden="true"><span class="cover-sleep-pillow"></span><svg class="paper-face" aria-hidden="true"><use href="#face-pleading"></use></svg><span class="cover-sleep-blanket"></span></span><span class="cover-photo-caption" lang="en">Sweet dreams</span></a>
+      <span class="cover-plaid-strip" aria-hidden="true"></span>
+      <span class="cover-lace-strip" aria-hidden="true"></span>
+    </div>
+    <div class="cover-paper-note">
+      <p lang="en"><span>Some days,</span> <span>all you need is</span> <span>someone to sit with you.</span></p>
+      <svg viewBox="0 0 225.31 248.53" aria-hidden="true"><path d="M112 2 C151 2 180 24 183 58 C186 81 173 103 147 113 Q145 114 149 116 L220 156 Q224 158 222 163 L215 179 Q213 183 209 181 L157 159 Q154 158 155 162 L172 240 Q174 247 168 247 H142 Q136 247 136 242 L134 226 Q134 224 131 224 H93 Q90 224 90 227 L89 242 Q89 247 83 247 H56 Q50 247 52 241 L69 162 Q70 157 66 159 L16 181 Q11 184 9 179 L3 163 Q1 158 5 156 L76 116 Q80 114 76 112 C53 103 39 84 41 59 C44 25 72 2 112 2 Z"/><path d="M91 51v9m42-9v9m-39 17q18 22 36 0"/></svg>
+    </div>
+  </div>
+  <p class="cover-paper-footer" lang="en">
+    Stay a little longer.<br>
+    Set the day down for a moment.<br>
+    There's room for you here.<br>
+    We can watch the world go by.<br>
+    I'll keep you company.
+  </p>
+</section>
+<section id="ar" class="page" aria-labelledby="ar-title">
+<div class="hero">
+<div class="intro">
+<h1 id="ar-title" lang="en" aria-label="A Little Company"><span aria-hidden="true"><i>A</i></span> <span aria-hidden="true"><i>L</i><i>i</i><i>t</i><i>t</i><i>l</i><i>e</i></span> <span aria-hidden="true"><i>C</i><i>o</i><i>m</i><i>p</i><i>a</i><i>n</i><i>y</i></span></h1>
+<p class="lead">让你的数字伙伴陪你待一会儿。</p>
+<p class="hint" id="camera-status" role="status"></p>
+</div>
+<div class="ar-lace-strip" aria-hidden="true"></div>
+<div class="ar-outer-paper ar-outer-paper-deer" aria-hidden="true"></div>
+<div class="ar-outer-paper ar-outer-paper-lace" aria-hidden="true"></div>
+<div class="stage" id="stage">
+<video id="camera" autoplay playsinline muted hidden></video>
+<div class="grid" aria-hidden="true"></div>
+<div class="stage-top"><span><i></i> <span id="stage-mode">互动预览</span></span><button type="button" id="save-ar-image" class="secondary">保存图片</button></div>
+<div class="orbit" aria-hidden="true"></div>
+<button type="button" id="ar-camera-mode" aria-label="相机模式" aria-pressed="false" aria-controls="camera"><span class="camera-icon" aria-hidden="true"></span></button>
+<button type="button" class="avatar-button" id="avatar-button" aria-label="切换伙伴动作"><span id="stage-name">小临</span><span class="avatar"><span class="rest-chair" aria-hidden="true"><span></span></span><span class="sleep-pillow" aria-hidden="true"></span><span class="sleep-blanket" aria-hidden="true"></span><span class="santa-outfit" aria-hidden="true"><span class="santa-hat"></span><span class="santa-coat"></span></span><span class="santa-outfit fortune-outfit" aria-hidden="true"><span class="fortune-coins"></span><span class="santa-hat"></span><span class="santa-coat"></span><span class="fortune-ingot"></span></span><span class="tree-outfit" aria-hidden="true"><span class="tree-bow"></span></span><svg class="paper-face" aria-hidden="true"><use href="#face-silly"></use></svg></span></button>
+<div id="ar-zoom-controls" class="ar-zoom-controls" role="group" aria-label="小人大小">
+  <button type="button" data-ar-zoom="0.1" aria-label="放大小人">＋</button>
+  <button type="button" data-ar-zoom="-0.1" aria-label="缩小小人">−</button>
+</div>
+<button type="button" class="ar-joystick" id="ar-joystick" aria-label="移动摇杆，拖动或使用方向键控制小人">
+  <span aria-hidden="true"></span>
+</button>
+</div>
+<div class="ar-background-control"><div class="companion-archive"><label>伙伴存档 <select id="ar-companion-save"></select></label><button type="button" class="secondary" data-delete-companion>删除存档</button></div><button type="button" id="ar-next-background" class="secondary" aria-label="切换到下一张背景">↓</button></div>
+</div>
+</section>
+<section id="character" class="page" hidden aria-label="角色">
+<form id="character-form" class="subpage character-layout">
+<div class="character-intro">
+<h1 class="character-title" lang="en" aria-label="Your Little Buddy"><span class="squeeze-title-en" aria-hidden="true"><span><i>Y</i><i>o</i><i>u</i><i>r</i></span> <span><i>L</i><i>i</i><i>t</i><i>t</i><i>l</i><i>e</i></span> <span><i>B</i><i>u</i><i>d</i><i>d</i><i>y</i></span></span></h1>
+<p class="lead">挑个表情和配色，再给伙伴起个名字。</p>
+</div>
+<section class="character-scenes" aria-labelledby="character-scenes-title">
+<h2 id="character-scenes-title">场景动作</h2>
+<div class="scene-list" aria-label="场景">
+<button type="button" data-scene="commute" aria-pressed="true">通勤途中 <small>挥手打招呼</small></button>
+<button type="button" data-scene="walk" aria-pressed="false">街区散步 <small>跟着走两步</small></button>
+<button type="button" data-scene="rest" aria-pressed="false">独处休息 <small>慢慢呼吸</small></button>
+<button type="button" data-scene="sleep" aria-pressed="false">小睡一会 <small>盖被子休息</small></button>
+<button type="button" data-scene="dance" aria-pressed="false">即兴表演 <small>跳一段芭蕾</small></button>
+</div>
+<p id="scene-caption" class="hint" aria-live="polite"></p>
+<div class="character-actions">
+<div class="character-action-buttons">
+<button class="primary" type="submit">保存伙伴</button>
+<button type="button" id="character-archive-toggle" aria-expanded="false" aria-controls="character-archive">查看存档</button>
+</div>
+<div id="character-archive" hidden>
+<p id="character-archive-count" class="hint" aria-live="polite"></p>
+<ul id="character-archive-list" aria-label="已保存的伙伴"></ul>
+</div>
+<p class="hint" id="save-status" role="status"></p>
+</div>
+</section>
+<div class="character-card-stack"><span class="character-card-tab" aria-hidden="true"></span><div class="preview" id="character-preview"><span class="rest-chair" aria-hidden="true"><span></span></span><span class="sleep-pillow sleep-pillow-small sleep-pillow-left" aria-hidden="true"></span><span class="sleep-pillow sleep-pillow-small sleep-pillow-right" aria-hidden="true"></span><span class="sleep-pillow" aria-hidden="true"></span><button type="button" class="avatar" id="character-avatar" aria-label="和小人打招呼"><span class="santa-outfit" aria-hidden="true"><span class="santa-hat"></span><span class="santa-coat"></span></span><span class="santa-outfit fortune-outfit" aria-hidden="true"><span class="fortune-coins"></span><span class="santa-hat"></span><span class="santa-coat"></span><span class="fortune-ingot"></span></span><span class="tree-outfit" aria-hidden="true"><span class="tree-bow"></span></span><svg class="paper-face" aria-hidden="true"><use href="#face-silly"></use></svg></button><span class="sleep-blanket" aria-hidden="true"></span><input id="nickname" aria-label="伙伴名字" maxlength="12" placeholder="小临" required><p class="character-greeting" id="character-greeting" role="status"></p></div></div>
+<div class="character-settings">
+<details class="character-setting"><summary>肤色</summary><fieldset aria-label="肤色" class="character-skins"><div class="expression-carousel"><div class="swatches" id="skin-options">
+<label><input type="radio" name="color" value="lime" checked><span>米白</span></label>
+<label><input type="radio" name="color" value="lavender"><span>暖咖</span></label>
+<label><input type="radio" name="color" value="peach"><span>蜜桃</span></label>
+<button type="button" id="skin-camera-open">拍照做皮肤</button>
+<label id="custom-skin-option" hidden><input type="radio" name="color" value="custom"><span>照片皮肤</span></label>
+</div><button type="button" id="skin-arrow" aria-label="浏览更多皮肤，可左右拖动" aria-controls="skin-options"></button></div></fieldset></details>
+<details class="character-setting"><summary>背景</summary><fieldset aria-label="背景" class="character-backgrounds"><div class="expression-carousel"><div class="background-options" id="background-options">
+  <label><input type="radio" name="background" value="plain"><span class="background-sample" aria-hidden="true"></span><span class="background-option-name">暖米色</span></label>
+  <label><input type="radio" name="background" value="dots"><img src="backgrounds/dots.jpg" alt=""><span class="background-option-name">彩色波点</span></label>
+  <label><input type="radio" name="background" value="music"><img src="backgrounds/music.jpg" alt=""><span class="background-option-name">粉色音符</span></label>
+  <label><input type="radio" name="background" value="night" checked><img src="backgrounds/night.jpg" alt=""><span class="background-option-name">夏夜小屋</span></label>
+  <label><input type="radio" name="background" value="tree"><img src="backgrounds/tree.jpg" alt=""><span class="background-option-name">星光树</span></label>
+  <label><input type="radio" name="background" value="city-park"><img src="backgrounds/city-park.jpg" alt=""><span class="background-option-name">城市公园</span></label>
+  <label><input type="radio" name="background" value="sunlit-lockers"><img src="backgrounds/sunlit-lockers.jpg" alt=""><span class="background-option-name">午后窗边</span></label>
+  <label><input type="radio" name="background" value="woodland"><img src="backgrounds/woodland.jpg" alt=""><span class="background-option-name">林间草地</span></label>
+  <button type="button" id="background-camera-open"><span class="background-camera-sample" aria-hidden="true"><span class="camera-icon"></span></span><span class="background-option-name">现场拍照</span></button>
+  <label id="photo-option" hidden><input type="radio" name="background" value="photo"><img id="photo-thumbnail" alt=""><span class="background-option-name">现场照片</span></label>
+</div><button type="button" id="background-arrow" aria-label="浏览更多背景，可左右拖动" aria-controls="background-options"></button></div>
+</fieldset></details>
+<details class="character-setting"><summary>表情</summary><fieldset aria-label="表情" class="character-expressions">
+<div class="expression-carousel"><div class="expression-options" id="expression-options">
+  <label><input type="radio" name="expression" value="silly" checked><svg aria-hidden="true"><use href="#face-silly"></use></svg><span>搞怪</span></label>
+  <label><input type="radio" name="expression" value="pleading"><svg aria-hidden="true"><use href="#face-pleading"></use></svg><span>委屈</span></label>
+  <label><input type="radio" name="expression" value="smirk"><svg aria-hidden="true"><use href="#face-smirk"></use></svg><span>得意</span></label>
+  <label><input type="radio" name="expression" value="worried"><svg aria-hidden="true"><use href="#face-worried"></use></svg><span>发愁</span></label>
+  <label><input type="radio" name="expression" value="angry"><svg aria-hidden="true"><use href="#face-angry"></use></svg><span>生气</span></label>
+  <label><input type="radio" name="expression" value="wide-eyed"><svg aria-hidden="true"><use href="#face-wide-eyed"></use></svg><span>发呆</span></label>
+  <label><input type="radio" name="expression" value="playful"><svg aria-hidden="true"><use href="#face-playful"></use></svg><span>吐舌</span></label>
+  <label><input type="radio" name="expression" value="none"><svg aria-hidden="true" viewBox="0 0 78 61"><ellipse cx="39" cy="30.5" rx="23" ry="21" fill="none" stroke="currentColor" stroke-width="2.1"/></svg><span>无表情</span></label>
+</div><button type="button" id="expression-arrow" aria-label="浏览更多表情，可左右拖动" aria-controls="expression-options"></button></div>
+<input type="radio" name="expression" value="drawn" hidden>
+<button type="button" id="draw-expression-open" aria-pressed="false">手绘表情</button>
+</fieldset></details>
+<details class="character-setting"><summary>装扮</summary><fieldset aria-label="装扮"><div class="expression-carousel"><div class="swatches outfit-options" id="outfit-options">
+  <label><input type="radio" name="outfit" value="none" checked><span>原样</span></label>
+  <label><input type="radio" name="outfit" value="santa"><span>圣诞装</span></label>
+  <label><input type="radio" name="outfit" value="fortune"><span>财神装</span></label>
+  <label><input type="radio" name="outfit" value="tree"><span>圣诞树</span></label>
+</div><button type="button" id="outfit-arrow" aria-label="浏览更多装扮，可左右拖动" aria-controls="outfit-options"></button></div></fieldset></details>
+<details class="character-setting"><summary>配饰</summary><fieldset aria-label="配饰"><div class="expression-carousel"><div class="swatches outfit-options accessory-options" id="accessory-options"><label title="无配饰"><input type="radio" name="accessory" value="none" checked><span>无</span></label><label title="耳朵"><input type="radio" name="accessory" value="ears" aria-label="耳朵"><img src="accessory-ears.png" alt=""></label><label title="猫鼻"><input type="radio" name="accessory" value="muzzle" aria-label="猫鼻"><img src="accessory-muzzle.png" alt=""></label><label title="卷胡子"><input type="radio" name="accessory" value="mustache" aria-label="卷胡子"><img src="accessory-mustache.png" alt=""></label><label title="吐舌胡子"><input type="radio" name="accessory" value="tongue" aria-label="吐舌胡子"><img src="accessory-tongue.png" alt=""></label><label title="蝴蝶结胡子"><input type="radio" name="accessory" value="bow" aria-label="蝴蝶结胡子"><img src="accessory-bow.png" alt=""></label><label title="猫耳眼镜"><input type="radio" name="accessory" value="glasses" aria-label="猫耳眼镜"><img src="accessory-glasses.png" alt=""></label></div><button type="button" id="accessory-arrow" aria-label="浏览更多配饰，可左右拖动" aria-controls="accessory-options"></button></div></fieldset></details>
+</div>
+</form>
+<dialog id="draw-expression-dialog" aria-labelledby="draw-expression-title">
+  <h2 id="draw-expression-title">手绘表情</h2>
+  <p class="hint">用鼠标或手指在脸上画表情。</p>
+  <canvas id="draw-expression-canvas" width="312" height="244" aria-label="表情画板"></canvas>
+  <div class="draw-expression-actions">
+    <button type="button" id="draw-expression-clear">清空</button>
+    <button type="button" id="draw-expression-cancel">取消</button>
+    <button type="button" id="draw-expression-apply" disabled>使用表情</button>
+  </div>
+</dialog>
+<dialog id="background-camera-dialog" aria-labelledby="background-camera-title">
+  <h2 id="background-camera-title">拍一张背景照片</h2>
+  <div class="photo-viewfinder"><video id="background-camera-video" autoplay playsinline muted hidden></video><canvas id="skin-capture" hidden></canvas><svg id="skin-guide" viewBox="0 0 225.31 248.53" preserveAspectRatio="none" aria-hidden="true" hidden><path d="M112 2 C151 2 180 24 183 58 C186 81 173 103 147 113 Q145 114 149 116 L220 156 Q224 158 222 163 L215 179 Q213 183 209 181 L157 159 Q154 158 155 162 L172 240 Q174 247 168 247 H142 Q136 247 136 242 L134 226 Q134 224 131 224 H93 Q90 224 90 227 L89 242 Q89 247 83 247 H56 Q50 247 52 241 L69 162 Q70 157 66 159 L16 181 Q11 184 9 179 L3 163 Q1 158 5 156 L76 116 Q80 114 76 112 C53 103 39 84 41 59 C44 25 72 2 112 2 Z"/></svg></div>
+  <p id="background-camera-status" class="hint" role="status"></p>
+  <label class="skin-zoom" id="skin-zoom-controls" hidden>缩放取景
+    <input id="skin-zoom" type="range" min="1" max="3" step="0.05" value="1">
+  </label>
+  <div class="actions">
+    <button type="button" id="background-camera-shutter" class="primary" disabled>拍照并使用</button>
+    <button type="button" id="background-photo-choose" class="secondary">选择照片</button>
+    <button type="button" id="background-camera-close" class="secondary">关闭</button>
+  </div>
+  <input id="background-photo-file" type="file" accept="image/*" capture="environment" hidden>
+</dialog>
+</section>
+
+<section id="help" class="page" hidden aria-labelledby="help-title">
+<div class="help"><p class="eyebrow"><span></span> 使用指南</p><h1 id="help-title">帮助</h1>
+<p class="lead">「过来坐会」是为深圳青年设计的轻量数字陪伴体验。让思念有形状，让日常多一个可以打招呼的伙伴。</p>
+<details open><summary>怎么开始体验？</summary><p>在 AR 现实交互页点按伙伴打招呼，也可以打开相机，让伙伴出现在相机画面上。</p></details>
+<details><summary>为什么打不开相机？</summary><p>请在 HTTPS 或 localhost 打开网站，并在浏览器中允许相机权限。相机不可用时，仍可以使用互动预览。</p></details>
+<details><summary>伙伴会固定在真实空间里吗？</summary><p>当前原型把伙伴叠加在相机画面上。空间识别和定位尚未接入。</p></details>
+<details><summary>角色设置和相机画面存在哪里？</summary><p>角色的名字、配色、表情与背景保存在当前浏览器。作为背景保存的照片也存放在当前浏览器中。相机画面仅用于实时预览，页面不会上传或录制画面。离开 AR 页面时，相机会关闭。</p></details>
+</div></section>
+</main>
+<footer class="wrap"><span>过来坐会 · 深圳</span><span>轻量数字陪伴交互设计</span></footer>
+</body>
+</html>
