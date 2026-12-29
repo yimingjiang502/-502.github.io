@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#f8f8f1">
 <title>过来坐会 · 深圳青年数字陪伴</title>
 <link rel="stylesheet" href="style.css?v=burst-2">
-<script src="scene-burst-source.js" defer></script>
+<link rel="preload" as="image" href="entry-puzzle-stars.jpg">
+<link rel="preload" as="image" href="entry-frame.jpg">
+<link rel="preload" as="image" href="entry-puzzle.jpg">
 <script src="app.js?v=burst-2" defer></script>
 <script src="ar-image.js" defer></script>
 <script src="squeeze.js" defer></script>
@@ -99,7 +101,7 @@
     </label>
   </form>
 </section>
-<section id="entry" class="page" aria-label="入场页" hidden>
+<section id="entry" class="page" aria-label="入场页">
   <a class="entry-custom-link" href="#customize">定制拼图</a>
   <a class="entry-skip" href="#home" aria-label="跳过拼图，进入首页">Skip</a>
   <p class="entry-caption" id="entry-caption" hidden>我们多久没有说过话啦？</p>
@@ -143,7 +145,7 @@
     I'll keep you company.
   </p>
 </section>
-<section id="ar" class="page" aria-labelledby="ar-title">
+<section id="ar" class="page" aria-labelledby="ar-title" hidden>
 <div class="hero">
 <div class="intro">
 <h1 id="ar-title" lang="en" aria-label="A Little Company"><span aria-hidden="true"><i>A</i></span> <span aria-hidden="true"><i>L</i><i>i</i><i>t</i><i>t</i><i>l</i><i>e</i></span> <span aria-hidden="true"><i>C</i><i>o</i><i>m</i><i>p</i><i>a</i><i>n</i><i>y</i></span></h1>
@@ -185,7 +187,7 @@
 <button type="button" data-scene="rest" aria-pressed="false">独处休息 <small>慢慢呼吸</small></button>
 <button type="button" data-scene="sleep" aria-pressed="false">小睡一会 <small>盖被子休息</small></button>
 <button type="button" data-scene="dance" aria-pressed="false">即兴表演 <small>跳一段芭蕾</small></button>
-<button type="button" data-scene="burst" aria-pressed="false">原地爆炸</button>
+<button type="button" data-scene="burst" disabled aria-pressed="false">原地爆炸</button>
 </div>
 <p id="scene-caption" class="hint" aria-live="polite"></p>
 <div class="character-actions">
@@ -281,5 +283,6 @@
 </div></section>
 </main>
 <footer class="wrap"><span>过来坐会 · 深圳</span><span>轻量数字陪伴交互设计</span></footer>
+<script src="scene-burst-source.js" async fetchpriority="low" onload="document.querySelector('[data-scene=burst]').disabled=false"></script>
 </body>
 </html>
