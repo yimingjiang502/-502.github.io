@@ -2220,5 +2220,21 @@ body:has(#squeeze:not([hidden])) { overflow-x: clip; }
   background-color: #fff;
 }
 .character-setting:has(.character-backgrounds) > summary::after {
-  filter: grayscale(1) brightness(1.2) contrast(2);
+  filter: grayscale(1) brightness(.7) contrast(100);
 }
+
+.character-setting:has(.character-skins) > summary::after {
+  background-size: 132% auto;
+  background-position: 54% 53%;
+  filter: grayscale(1) contrast(1.6) brightness(1.13);
+}
+#character-preview > .scene-burst-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+.preview.is-bursting > :is(#character-avatar, #nickname, .character-greeting) { z-index: 1; }
