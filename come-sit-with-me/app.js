@@ -811,7 +811,19 @@ arAvatarButton.addEventListener('click', (event) => {
   const avatar = arAvatarButton.querySelector('.avatar');
   avatar.classList.toggle('is-seated', scene === 'rest');
   avatar.classList.toggle('is-sleeping', scene === 'sleep');
-  animate(avatar, scenes[scene].motion);
+  arAvatarButton.querySelector('.scene-burst-video')?.remove();
+  arAvatarButton.classList.remove('is-bursting');
+  if (scene === 'burst') {
+    avatar.classList.remove('wave', 'walk', 'rest', 'dance');
+    if (typeof sceneBurstSource !== 'undefined') playBurst(arAvatarButton);
+    else {
+      const source = document.querySelector('script[src="scene-burst-source.js"]');
+      source?.addEventListener('load', () => {
+        if (arScenes[arSceneIndex] === 'burst' && !get('ar').hidden &&
+            !arAvatarButton.querySelector('.scene-burst-video')) playBurst(arAvatarButton);
+      }, { once: true });
+    }
+  } else animate(avatar, scenes[scene].motion);
 });
 
 form.addEventListener('input', () => {
@@ -869,7 +881,7 @@ const scenes = {
   burst: { caption: '砰！' }
 };
 const sceneButtons = [...document.querySelectorAll('[data-scene]')];
-const arScenes = sceneButtons.map((button) => button.dataset.scene).filter((scene) => scenes[scene].motion);
+const arScenes = sceneButtons.map((button) => button.dataset.scene).filter((scene) => scenes[scene]);
 let arSceneIndex = -1;
 let currentScene = 'commute';
 
@@ -887,9 +899,17 @@ function playScene() {
     animate(avatar, scene.motion);
   } else {
     avatar.classList.remove('wave', 'walk', 'rest', 'dance');
+    playBurst(preview);
+  }
+}
+
+function playBurst(preview) {
     const video = document.createElement('video');
     const effect = document.createElement('canvas');
     effect.className = 'scene-burst-video';
+    if (preview === arAvatarButton) {
+      effect.style.cssText = 'position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:285%;max-width:none;height:auto;pointer-events:none;z-index:-1';
+    }
     effect.setAttribute('aria-hidden', 'true');
     const context = effect.getContext('2d', { willReadFrequently: true });
     video.src = sceneBurstSource;
@@ -939,7 +959,6 @@ function playScene() {
       effect.height = Math.max(1, Math.round(video.videoHeight * crop.height));
       drawEffect();
     }).catch(finish);
-  }
 }
 
 sceneButtons.forEach((button) => button.addEventListener('click', () => {
