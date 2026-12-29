@@ -156,6 +156,7 @@ body { background: linear-gradient(#ffffffa8, #ffffffa8), #fffdf7 url("cover-pap
 .house-layout > .house-window::before {
   background: url("house-furniture.png") center / 300% 100% no-repeat;
 }
+body:has(#entry:not([hidden])) { font-family: system-ui, sans-serif; }
 body:has(#entry:not([hidden])) > footer { display: none; }
 body:has(#entry:not([hidden])) > .top, .cover-active > .top {
   position: fixed;
