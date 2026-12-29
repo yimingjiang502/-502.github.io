@@ -972,29 +972,48 @@ function showEntryDraftImage() {
   }
 }
 showEntryDraftImage();
+function loadEntryPhoto(source) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = source;
+  });
+}
+
+function encodeEntryPhoto(image, maxSide, quality) {
+  const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(image.width * scale));
+  canvas.height = Math.max(1, Math.round(image.height * scale));
+  const context = canvas.getContext('2d');
+  context.fillStyle = '#fff';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', quality);
+}
+
 entryCustomPhoto.addEventListener('change', async () => {
   const file = entryCustomPhoto.files[0];
   if (!file) return;
   const previewButton = entryCustomForm.querySelector('button[type="submit"]');
+  const shareButton = get('entry-share-button');
+  const objectURL = URL.createObjectURL(file);
   previewButton.disabled = true;
+  shareButton.disabled = true;
+  get('entry-share-result').hidden = true;
   entryCustomStatus.textContent = '';
   try {
-    const image = await createImageBitmap(file);
-    const scale = Math.min(1, 1100 / Math.max(image.width, image.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(image.width * scale));
-    canvas.height = Math.max(1, Math.round(image.height * scale));
-    const context = canvas.getContext('2d');
-    context.fillStyle = '#fff';
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    image.close();
-    entryCustomImage = canvas.toDataURL('image/jpeg', .85);
+    const image = await loadEntryPhoto(objectURL);
+    entryCustomImage = encodeEntryPhoto(image, 1100, .85);
+    entryDraft.shareImage = encodeEntryPhoto(image, 320, .6);
     showEntryDraftImage();
   } catch {
     entryCustomStatus.textContent = '这张照片读不到，请换一张。';
   } finally {
+    URL.revokeObjectURL(objectURL);
     previewButton.disabled = false;
+    shareButton.disabled = false;
   }
 });
 function readEntryDraft() {
@@ -1018,11 +1037,14 @@ get('entry-share-button').addEventListener('click', async () => {
     return;
   }
   const url = new URL(location.href);
-  url.hash = shareFragment + encodeURIComponent(JSON.stringify(draft));
+  url.hash = shareFragment + encodeURIComponent(JSON.stringify({
+    ...draft, image: entryDraft.shareImage || draft.image
+  }));
   const shareInput = get('entry-share-url');
   shareInput.value = url.href;
   get('entry-share-result').hidden = false;
   shareInput.select();
+  shareInput.setSelectionRange(0, shareInput.value.length);
   if (url.protocol === 'file:') {
     entryCustomStatus.textContent = '这是本地预览链接。网站部署后，请从在线页面重新生成链接再发给别人。';
     return;
