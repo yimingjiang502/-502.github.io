@@ -806,8 +806,8 @@ arAvatarButton.addEventListener('pointermove', (event) => {
 arAvatarButton.addEventListener('lostpointercapture', () => { avatarDrag = undefined; });
 arAvatarButton.addEventListener('click', (event) => {
   if (event.detail && avatarDragged) return;
-  arSceneIndex = (arSceneIndex + 1) % sceneButtons.length;
-  const scene = sceneButtons[arSceneIndex].dataset.scene;
+  arSceneIndex = (arSceneIndex + 1) % arScenes.length;
+  const scene = arScenes[arSceneIndex];
   const avatar = arAvatarButton.querySelector('.avatar');
   avatar.classList.toggle('is-seated', scene === 'rest');
   avatar.classList.toggle('is-sleeping', scene === 'sleep');
@@ -865,9 +865,11 @@ const scenes = {
   walk: { motion: 'walk', caption: '走慢一点也可以。' },
   rest: { motion: 'rest', caption: '歇一会儿，呼吸慢一点。' },
   sleep: { motion: 'rest', caption: '盖好被子，晚安。' },
-  dance: { motion: 'dance', caption: '踮踮脚，转个圈。' }
+  dance: { motion: 'dance', caption: '踮踮脚，转个圈。' },
+  burst: { caption: '砰！' }
 };
 const sceneButtons = [...document.querySelectorAll('[data-scene]')];
+const arScenes = sceneButtons.map((button) => button.dataset.scene).filter((scene) => scenes[scene].motion);
 let arSceneIndex = -1;
 let currentScene = 'commute';
 
@@ -877,9 +879,67 @@ function playScene() {
   const avatar = get('character-avatar');
   avatar.classList.remove('greeting-wave');
   const preview = get('character-preview');
+  preview.querySelector('.scene-burst-video')?.remove();
   preview.classList.toggle('is-seated', currentScene === 'rest');
   preview.classList.toggle('is-sleeping', currentScene === 'sleep');
-  animate(avatar, scene.motion);
+  preview.classList.remove('is-bursting');
+  if (scene.motion) {
+    animate(avatar, scene.motion);
+  } else {
+    avatar.classList.remove('wave', 'walk', 'rest', 'dance');
+    const video = document.createElement('video');
+    const effect = document.createElement('canvas');
+    effect.className = 'scene-burst-video';
+    effect.setAttribute('aria-hidden', 'true');
+    const context = effect.getContext('2d', { willReadFrequently: true });
+    video.src = sceneBurstSource;
+    video.muted = true;
+    video.playsInline = true;
+    const finish = () => {
+      video.pause();
+      if (!effect.isConnected) return;
+      effect.remove();
+      preview.classList.remove('is-bursting');
+    };
+    function drawEffect() {
+      if (!effect.isConnected || video.ended || video.currentTime >= 2.6) {
+        finish();
+        return;
+      }
+      if (video.readyState >= 2) {
+        context.drawImage(video, crop.x * video.videoWidth, crop.y * video.videoHeight,
+          crop.width * video.videoWidth, crop.height * video.videoHeight,
+          0, 0, effect.width, effect.height);
+        const frame = context.getImageData(0, 0, effect.width, effect.height);
+        for (let i = 0; i < frame.data.length; i += 4) {
+          const red = frame.data[i];
+          const green = frame.data[i + 1];
+          const blue = frame.data[i + 2];
+          const excess = green - Math.max(red, blue);
+          if (excess > 12) {
+            frame.data[i + 3] = 255 * Math.max(0, 1 - (excess - 12) / 36);
+            frame.data[i + 1] = Math.max(red, blue);
+          }
+          const row = Math.floor(i / 4 / effect.width);
+          const edge = Math.min(1, (effect.height - 1 - row) / (effect.height * .09));
+          frame.data[i + 3] *= Math.max(0, edge);
+        }
+        context.putImageData(frame, 0, 0);
+      }
+      requestAnimationFrame(drawEffect);
+    }
+    video.addEventListener('ended', finish, { once: true });
+    video.addEventListener('error', finish, { once: true });
+    // The source is a screen recording. Crop to the effect above the ground.
+    const crop = { x: .16, y: .294, width: .68, height: .215 };
+    preview.prepend(effect);
+    preview.classList.add('is-bursting');
+    video.play().then(() => {
+      effect.width = Math.max(1, Math.round(video.videoWidth * crop.width));
+      effect.height = Math.max(1, Math.round(video.videoHeight * crop.height));
+      drawEffect();
+    }).catch(finish);
+  }
 }
 
 sceneButtons.forEach((button) => button.addEventListener('click', () => {
@@ -1467,3 +1527,4 @@ for (const { className, sizes, columns, rowGap, host = 'gallery' } of coverStarG
   });
   get(host).append(stars);
 }
+
