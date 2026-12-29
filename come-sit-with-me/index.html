@@ -7,7 +7,6 @@
 <title>过来坐会 · 深圳青年数字陪伴</title>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
-<script src="ar-image-backgrounds.js" defer></script>
 <script src="ar-image.js" defer></script>
 <script src="squeeze.js" defer></script>
 </head>
@@ -36,7 +35,7 @@
 <section id="house" class="page" aria-label="小人房屋" hidden>
   <h1 class="house-title" aria-label="My Room，我的房间"><span class="house-title-en" lang="en" aria-hidden="true"><i>M</i><i>y</i> <i>R</i><i>o</i><i>o</i><i>m</i></span><span aria-hidden="true">我的房间</span></h1>
   <div class="house-layout">
-    <img class="house-room" src="house-warm-room.png" alt="暖米白墙面、浅暖棕墙裙和拼接地砖的小屋" draggable="false">
+    <img loading="lazy" decoding="async" class="house-room" src="house-warm-room.png" alt="暖米白墙面、浅暖棕墙裙和拼接地砖的小屋" draggable="false">
     <button type="button" class="house-furniture house-rug" aria-label="移动地毯" hidden></button>
     <button type="button" class="house-furniture house-bed" aria-label="移动床" hidden></button>
     <button type="button" class="house-furniture house-window" aria-label="移动窗户" hidden></button>
@@ -210,13 +209,13 @@
 </div><button type="button" id="skin-arrow" aria-label="浏览更多皮肤，可左右拖动" aria-controls="skin-options"></button></div></fieldset></details>
 <details class="character-setting"><summary>背景</summary><fieldset aria-label="背景" class="character-backgrounds"><div class="expression-carousel"><div class="background-options" id="background-options">
   <label><input type="radio" name="background" value="plain"><span class="background-sample" aria-hidden="true"></span><span class="background-option-name">暖米色</span></label>
-  <label><input type="radio" name="background" value="dots"><img src="backgrounds/dots.jpg" alt=""><span class="background-option-name">彩色波点</span></label>
-  <label><input type="radio" name="background" value="music"><img src="backgrounds/music.jpg" alt=""><span class="background-option-name">粉色音符</span></label>
-  <label><input type="radio" name="background" value="night" checked><img src="backgrounds/night.jpg" alt=""><span class="background-option-name">夏夜小屋</span></label>
-  <label><input type="radio" name="background" value="tree"><img src="backgrounds/tree.jpg" alt=""><span class="background-option-name">星光树</span></label>
-  <label><input type="radio" name="background" value="city-park"><img src="backgrounds/city-park.jpg" alt=""><span class="background-option-name">城市公园</span></label>
-  <label><input type="radio" name="background" value="sunlit-lockers"><img src="backgrounds/sunlit-lockers.jpg" alt=""><span class="background-option-name">午后窗边</span></label>
-  <label><input type="radio" name="background" value="woodland"><img src="backgrounds/woodland.jpg" alt=""><span class="background-option-name">林间草地</span></label>
+  <label><input type="radio" name="background" value="dots"><img loading="lazy" decoding="async" src="backgrounds/dots.jpg" alt=""><span class="background-option-name">彩色波点</span></label>
+  <label><input type="radio" name="background" value="music"><img loading="lazy" decoding="async" src="backgrounds/music.jpg" alt=""><span class="background-option-name">粉色音符</span></label>
+  <label><input type="radio" name="background" value="night" checked><img loading="lazy" decoding="async" src="backgrounds/night.jpg" alt=""><span class="background-option-name">夏夜小屋</span></label>
+  <label><input type="radio" name="background" value="tree"><img loading="lazy" decoding="async" src="backgrounds/tree.jpg" alt=""><span class="background-option-name">星光树</span></label>
+  <label><input type="radio" name="background" value="city-park"><img loading="lazy" decoding="async" src="backgrounds/city-park.jpg" alt=""><span class="background-option-name">城市公园</span></label>
+  <label><input type="radio" name="background" value="sunlit-lockers"><img loading="lazy" decoding="async" src="backgrounds/sunlit-lockers.jpg" alt=""><span class="background-option-name">午后窗边</span></label>
+  <label><input type="radio" name="background" value="woodland"><img loading="lazy" decoding="async" src="backgrounds/woodland.jpg" alt=""><span class="background-option-name">林间草地</span></label>
   <button type="button" id="background-camera-open"><span class="background-camera-sample" aria-hidden="true"><span class="camera-icon"></span></span><span class="background-option-name">现场拍照</span></button>
   <label id="photo-option" hidden><input type="radio" name="background" value="photo"><img id="photo-thumbnail" alt=""><span class="background-option-name">现场照片</span></label>
 </div><button type="button" id="background-arrow" aria-label="浏览更多背景，可左右拖动" aria-controls="background-options"></button></div>
@@ -241,7 +240,7 @@
   <label><input type="radio" name="outfit" value="fortune"><span>财神装</span></label>
   <label><input type="radio" name="outfit" value="tree"><span>圣诞树</span></label>
 </div><button type="button" id="outfit-arrow" aria-label="浏览更多装扮，可左右拖动" aria-controls="outfit-options"></button></div></fieldset></details>
-<details class="character-setting"><summary>配饰</summary><fieldset aria-label="配饰"><div class="expression-carousel"><div class="swatches outfit-options accessory-options" id="accessory-options"><label title="无配饰"><input type="radio" name="accessory" value="none" checked><span>无</span></label><label title="耳朵"><input type="radio" name="accessory" value="ears" aria-label="耳朵"><img src="accessory-ears.png" alt=""></label><label title="猫鼻"><input type="radio" name="accessory" value="muzzle" aria-label="猫鼻"><img src="accessory-muzzle.png" alt=""></label><label title="卷胡子"><input type="radio" name="accessory" value="mustache" aria-label="卷胡子"><img src="accessory-mustache.png" alt=""></label><label title="吐舌胡子"><input type="radio" name="accessory" value="tongue" aria-label="吐舌胡子"><img src="accessory-tongue.png" alt=""></label><label title="蝴蝶结胡子"><input type="radio" name="accessory" value="bow" aria-label="蝴蝶结胡子"><img src="accessory-bow.png" alt=""></label><label title="猫耳眼镜"><input type="radio" name="accessory" value="glasses" aria-label="猫耳眼镜"><img src="accessory-glasses.png" alt=""></label></div><button type="button" id="accessory-arrow" aria-label="浏览更多配饰，可左右拖动" aria-controls="accessory-options"></button></div></fieldset></details>
+<details class="character-setting"><summary>配饰</summary><fieldset aria-label="配饰"><div class="expression-carousel"><div class="swatches outfit-options accessory-options" id="accessory-options"><label title="无配饰"><input type="radio" name="accessory" value="none" checked><span>无</span></label><label title="耳朵"><input type="radio" name="accessory" value="ears" aria-label="耳朵"><img loading="lazy" decoding="async" src="accessory-ears.png" alt=""></label><label title="猫鼻"><input type="radio" name="accessory" value="muzzle" aria-label="猫鼻"><img loading="lazy" decoding="async" src="accessory-muzzle.png" alt=""></label><label title="卷胡子"><input type="radio" name="accessory" value="mustache" aria-label="卷胡子"><img loading="lazy" decoding="async" src="accessory-mustache.png" alt=""></label><label title="吐舌胡子"><input type="radio" name="accessory" value="tongue" aria-label="吐舌胡子"><img loading="lazy" decoding="async" src="accessory-tongue.png" alt=""></label><label title="蝴蝶结胡子"><input type="radio" name="accessory" value="bow" aria-label="蝴蝶结胡子"><img loading="lazy" decoding="async" src="accessory-bow.png" alt=""></label><label title="猫耳眼镜"><input type="radio" name="accessory" value="glasses" aria-label="猫耳眼镜"><img loading="lazy" decoding="async" src="accessory-glasses.png" alt=""></label></div><button type="button" id="accessory-arrow" aria-label="浏览更多配饰，可左右拖动" aria-controls="accessory-options"></button></div></fieldset></details>
 </div>
 </form>
 <dialog id="draw-expression-dialog" aria-labelledby="draw-expression-title">
