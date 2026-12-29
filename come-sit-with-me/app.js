@@ -1100,22 +1100,58 @@ get('entry-share-button').addEventListener('click', async () => {
   url.hash = shareFragment + encodeURIComponent(JSON.stringify({
     ...draft, image: entryDraft.shareImage || draft.image
   }));
-  const shareInput = get('entry-share-url');
   shareInput.value = url.href;
-  get('entry-share-result').hidden = false;
-  shareInput.select();
-  shareInput.setSelectionRange(0, shareInput.value.length);
-  if (url.protocol === 'file:') {
+  shareResult.hidden = false;
+  copyButton.hidden = url.protocol === 'file:';
+  if (copyButton.hidden) {
     entryCustomStatus.textContent = '这是本地预览链接。网站部署后，请从在线页面重新生成链接再发给别人。';
     return;
   }
-  try {
-    await navigator.clipboard.writeText(url.href);
-    entryCustomStatus.textContent = '专属链接已复制。';
-  } catch {
-    entryCustomStatus.textContent = '专属链接已生成，可以从下方复制。';
-  }
+  copyPuzzleLink(false);
 });
+const shareInput = get('entry-share-url');
+const shareResult = get('entry-share-result');
+const copyButton = document.createElement('button');
+copyButton.type = 'button';
+copyButton.className = 'primary';
+copyButton.textContent = '复制专属链接';
+copyButton.hidden = true;
+shareResult.after(copyButton);
+shareInput.style.cssText = 'width:100%;min-width:0;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default';
+function selectPuzzleLink() {
+  shareInput.focus();
+  shareInput.select();
+  shareInput.setSelectionRange(0, shareInput.value.length);
+}
+shareInput.addEventListener('click', selectPuzzleLink);
+entryCustomForm.addEventListener('input', () => {
+  shareResult.hidden = copyButton.hidden = true;
+  entryCustomStatus.textContent = '';
+});
+copyButton.addEventListener('click', () => copyPuzzleLink(true));
+async function copyPuzzleLink(retry) {
+  const link = shareInput.value;
+  entryCustomStatus.textContent = '链接已生成，可点下方按钮复制。';
+  function legacyCopy() {
+    try {
+      selectPuzzleLink();
+      return document.execCommand('copy');
+    } catch { return false; }
+  }
+  let copied = retry && legacyCopy();
+  if (!copied) {
+    try {
+      await navigator.clipboard.writeText(link);
+      copied = true;
+    } catch {
+      if (shareResult.hidden || link !== shareInput.value) return;
+      copied = legacyCopy();
+    }
+  }
+  if (shareResult.hidden || link !== shareInput.value) return;
+  if (!copied) selectPuzzleLink();
+  entryCustomStatus.textContent = copied ? '专属链接已复制。' : '链接已选中，请长按选择「复制」，或按 Ctrl+C / ⌘C。';
+}
 entryCustomForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const draft = readEntryDraft();
